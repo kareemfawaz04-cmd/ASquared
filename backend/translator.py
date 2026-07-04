@@ -10,7 +10,7 @@ def detect_language(text):
         input = f"""
 Identify the language of the following text.
 
-Only answer with the language name.
+Return only the language name. Do not include punctuation, explanations, or any other text:
 
 Text:
 {text}
@@ -27,7 +27,7 @@ def translate_text(text, source_language, target_language):
     model = "gpt-5",
     input = f"""
 Translate the following legal text from {source_language} to {target_language} in the correct legal terminology of said language
-Preserve. Return only the language name. Do not include punctuation, explanations, or any other text:
+Preserve. 
 - legal meaning
 - legal terminology
 - formal tone
