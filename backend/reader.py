@@ -5,9 +5,6 @@ def text_reader(file_path):
 
     text = ""
 
-    if not file_path.endswith(".pdf") and not file_path.endswith(".docx"):
-        raise ValueError("Must be PDF OR DOCX")
-
     if file_path.endswith(".pdf"):
         read = PdfReader(file_path)
         for page in read.pages:
