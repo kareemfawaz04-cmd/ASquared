@@ -20,7 +20,7 @@ def translate_web(
         buffer.write(file.file.read())
 
     translated_text = execute_pipeline(file_path, target_language)
-
+ 
     os.remove(file_path)
 
     return {"translation": translated_text}
