@@ -1,16 +1,12 @@
-// ---------------------------------------------------------------
 // Configuration
 // Point these at wherever app.py (uvicorn) is running.
 // The frontend tries each one, which covers both common local hostnames.
-// ---------------------------------------------------------------
 const API_BASES = ["http://127.0.0.1:8000", "http://localhost:8000"];
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // must mirror Security.py
 const ALLOWED_EXTENSIONS = [".pdf", ".docx"];
 
-// ---------------------------------------------------------------
 // Elements
-// ---------------------------------------------------------------
 const dropzone      = document.getElementById("dropzone");
 const fileInput     = document.getElementById("fileInput");
 const filecard       = document.getElementById("filecard");
@@ -36,9 +32,9 @@ const docketNumberEl = document.getElementById("docketNumber");
 
 let selectedFile = null;
 
-// ---------------------------------------------------------------
+
 // Docket number (cosmetic — a session-scoped reference number)
-// ---------------------------------------------------------------
+
 (function setDocketNumber(){
   const now = new Date();
   const y = now.getFullYear();
@@ -48,9 +44,8 @@ let selectedFile = null;
   docketNumberEl.textContent = `No. ${y}-${m}${d}-${rand}`;
 })();
 
-// ---------------------------------------------------------------
+
 // File selection
-// ---------------------------------------------------------------
 function formatBytes(bytes){
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -141,9 +136,7 @@ function updateSubmitState(){
   submitBtn.disabled = !(selectedFile && targetLanguage.value);
 }
 
-// ---------------------------------------------------------------
 // Submission
-// ---------------------------------------------------------------
 const STEP_IDS = ["upload", "read", "detect", "translate"];
 let statusTimers = [];
 
@@ -331,9 +324,7 @@ function showResult(text){
   resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// ---------------------------------------------------------------
 // Result actions
-// ---------------------------------------------------------------
 copyBtn.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(resultBody.textContent);
