@@ -1,9 +1,16 @@
 from fastapi import FastAPI, UploadFile, File,Form
 from pipeline import execute_pipeline
 import os
-
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 def home_web():
@@ -22,5 +29,5 @@ def translate_web(
     translated_text = execute_pipeline(file_path, target_language)
 
     os.remove(file_path)
-
     return {"translation": translated_text}
+    

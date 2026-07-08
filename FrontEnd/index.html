@@ -1,47 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legal Document Translator</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASquared — Legal Document Translation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <main class="container">
-        <section class="card">
-            <h1>Legal Document Translator</h1>
-            <p class="subtitle">
-                Upload a legal document and translate it while preserving legal terminology and formal structure.
-            </p>
+<header class="masthead">
+  <div class="masthead__mark" aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="34" height="34">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M24 12 L27 21 L36 21 L29 27 L31 36 L24 30 L17 36 L19 27 L12 21 L21 21 Z" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="masthead__type">
+    <span class="masthead__name">ASquared</span>
+    <span class="masthead__tagline">Certified-style legal document translation</span>
+  </div>
+  <div class="masthead__docket" id="docketNumber" aria-hidden="true"></div>
+</header>
 
-            <form id="translateForm">
-                <label for="fileInput">Upload Document</label>
-                <input type="file" id="fileInput" accept=".pdf,.docx,.txt" required>
+<main class="dossier" id="dossier">
 
-                <label for="languageSelect">Target Language</label>
-                <select id="languageSelect" required>
-                    <option value="">Choose a language</option>
-                    <option value="Spanish">Spanish</option>
-                    <option value="French">French</option>
-                    <option value="Arabic">Arabic</option>
-                    <option value="German">German</option>
-                    <option value="Italian">Italian</option>
-                    <option value="Portuguese">Portuguese</option>
-                    <option value="Chinese">Chinese</option>
-                </select>
+  <div class="dossier__paper">
 
-                <button type="submit" id="translateButton">Translate Document</button>
-            </form>
+    <p class="dossier__lede">
+      Submit a source document and a target language. ASquared reads the file,
+      detects the original language, and returns a translation that preserves
+      legal terminology and clause structure.
+    </p>
 
-            <p id="statusMessage"></p>
+    <!-- Exhibit A: source document -->
+    <section class="exhibit" aria-labelledby="exhibitA">
+      <h2 class="exhibit__label" id="exhibitA"><span>Exhibit A</span>Source document</h2>
 
-            <a id="downloadLink" class="hidden" download="translated_document.txt">
-                Download Translated Document
-            </a>
-        </section>
-    </main>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button"
+           aria-describedby="dropzoneHint">
+        <input type="file" id="fileInput" accept=".pdf,.docx" hidden>
+        <svg class="dropzone__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path d="M12 3v12m0-12l4 4m-4-4l-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <p class="dropzone__text">
+          <span class="dropzone__primary">Drop a file here, or click to browse</span>
+          <span class="dropzone__hint" id="dropzoneHint">PDF or DOCX &middot; up to 10&nbsp;MB</span>
+        </p>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="filecard" id="filecard" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M6 2h9l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <div class="filecard__meta">
+          <span class="filecard__name" id="fileName"></span>
+          <span class="filecard__size" id="fileSize"></span>
+        </div>
+        <button class="filecard__remove" id="fileRemove" type="button" aria-label="Remove file">&times;</button>
+      </div>
+
+      <p class="fielderror" id="fileError" hidden></p>
+    </section>
+
+    <!-- Exhibit B: target language -->
+    <section class="exhibit" aria-labelledby="exhibitB">
+      <h2 class="exhibit__label" id="exhibitB"><span>Exhibit B</span>Target language</h2>
+
+      <div class="select-wrap">
+        <select id="targetLanguage" aria-label="Target language">
+          <option value="" disabled selected>Select a language&hellip;</option>
+          <option>Spanish</option>
+          <option>French</option>
+          <option>German</option>
+          <option>Italian</option>
+          <option>Portuguese</option>
+          <option>Dutch</option>
+          <option>Russian</option>
+          <option>Mandarin Chinese</option>
+          <option>Japanese</option>
+          <option>Korean</option>
+          <option>Arabic</option>
+          <option>Hindi</option>
+          <option>Polish</option>
+          <option>Turkish</option>
+          <option>Vietnamese</option>
+          <option>English</option>
+        </select>
+      </div>
+    </section>
+
+    <button class="submit-stamp" id="submitBtn" type="button" disabled>
+      <span>Translate document</span>
+    </button>
+
+    <!-- Status / progress -->
+    <ol class="status" id="status" hidden>
+      <li data-step="upload">Submitting document</li>
+      <li data-step="read">Reading file contents</li>
+      <li data-step="detect">Detecting source language</li>
+      <li data-step="translate">Translating text</li>
+    </ol>
+
+    <p class="rejection" id="rejection" hidden></p>
+
+  </div>
+
+  <!-- Result -->
+  <div class="result" id="result" aria-live="polite" hidden>
+    <div class="result__seal" id="resultSeal" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="86" height="86">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text x="50" y="46" text-anchor="middle" class="result__seal-text">TRANSLATED</text>
+        <text x="50" y="60" text-anchor="middle" class="result__seal-date" id="sealDate"></text>
+      </svg>
+    </div>
+
+    <div class="result__header">
+      <h2>Translation</h2>
+      <div class="result__actions">
+        <button id="copyBtn" type="button">Copy text</button>
+        <button id="downloadBtn" type="button">Download .txt</button>
+      </div>
+    </div>
+
+    <div class="result__body" id="resultBody" tabindex="0" aria-label="Translated document text"></div>
+
+    <button class="reset-link" id="resetBtn" type="button">Start a new translation</button>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <span>ASquared does not store submitted documents. Files are processed and discarded server-side.</span>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
