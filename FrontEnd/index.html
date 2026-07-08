@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Document Translator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <section class="card">
+            <h1>Legal Document Translator</h1>
+            <p class="subtitle">
+                Upload a legal document and translate it while preserving legal terminology and formal structure.
+            </p>
+
+            <form id="translateForm">
+                <label for="fileInput">Upload Document</label>
+                <input type="file" id="fileInput" accept=".pdf,.docx,.txt" required>
+
+                <label for="languageSelect">Target Language</label>
+                <select id="languageSelect" required>
+                    <option value="">Choose a language</option>
+                    <option value="Spanish">Spanish</option>
+                    <option value="French">French</option>
+                    <option value="Arabic">Arabic</option>
+                    <option value="German">German</option>
+                    <option value="Italian">Italian</option>
+                    <option value="Portuguese">Portuguese</option>
+                    <option value="Chinese">Chinese</option>
+                </select>
+
+                <button type="submit" id="translateButton">Translate Document</button>
+            </form>
+
+            <p id="statusMessage"></p>
+
+            <a id="downloadLink" class="hidden" download="translated_document.txt">
+                Download Translated Document
+            </a>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
